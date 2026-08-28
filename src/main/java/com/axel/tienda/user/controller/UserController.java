@@ -1,5 +1,6 @@
 package com.axel.tienda.user.controller;
 
+import com.axel.tienda.user.dto.UserLoginRequest;
 import com.axel.tienda.user.dto.UserRegisterRequest;
 import com.axel.tienda.user.dto.UserResponse;
 import com.axel.tienda.user.service.UserService;
@@ -25,7 +26,14 @@ public class UserController {
     public ResponseEntity<UserResponse>register(@Valid @RequestBody UserRegisterRequest request)
     {
     UserResponse userResponse= userService.register(request);
-return ResponseEntity.ok(userResponse);
+    return ResponseEntity.ok(userResponse);
+    }
+    @PostMapping("/login")
+    public ResponseEntity<UserResponse>login(@RequestBody UserLoginRequest request)
+    {
+        UserResponse userResponse = userService.login(request);
+        return ResponseEntity.ok(userResponse);
+
     }
 
 }
