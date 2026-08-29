@@ -2,6 +2,7 @@ package com.axel.tienda.user.service;
 
 
 
+import com.axel.tienda.security.JwtService;
 import com.axel.tienda.user.dto.UserLoginRequest;
 import com.axel.tienda.user.dto.UserResponse;
 import com.axel.tienda.user.entity.User;
@@ -19,10 +20,12 @@ public class UserService {
     //una vez que UserService recibe su Repository mediante el constructor, no queremos que cambie durante la vida del objeto por eso el final
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder)
+    private final JwtService JwtService;
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService)
     {
         this.userRepository=userRepository;
         this.passwordEncoder = passwordEncoder;
+        JwtService = jwtService;
     }
 
 
@@ -64,10 +67,13 @@ public class UserService {
             throw new RuntimeException("mail o contraseña incorrecto");
 
         }
+
+        String token = JwtService.generateToken(user.getEmail());
         UserResponse userResponse= new UserResponse();
         userResponse.setId(user.getId());
         userResponse.setUserName(user.getUserName());
         userResponse.setEmail(user.getEmail());
+        userResponse.setToken(token);
 
 
         return userResponse;
